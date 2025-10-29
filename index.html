@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="Emblema_dourado_com_raio_e_engrenagem-removebg-preview.png" type="image/x-icon">
+  <title>Jsousa Eletrotécnica - Serviços de Elétrica e Refrigeração</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Serviços de elétrica e refrigeração em Recife. Instalações, manutenções e automação residencial com segurança e eficiência.">
+  <meta name="keywords" content="elétrica, refrigeração, ar-condicionado, instalação elétrica, manutenção, Recife">
+  <meta name="author" content="Jsousa Eletrotécnica">
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <a href="/">
+        <img src="Emblema_dourado_com_raio_e_engrenagem-removebg-preview.png" alt="Logo Jsousa Eletrotécnica">
+      </a>
+      <span><strong>Jsousa</strong> Eletrotécnica</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="OIP.webp">
+    <h1>Especialistas em Elétrica e Refrigeração</h1>
+    <p>Instalações, manutenções e projetos com eficiência, segurança e tecnologia. Soluções sob medida para residências, comércios e indústrias.</p>
+    <button class="btn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Solicitar Orçamento</button>
+  </section>
+
+  <section id="servicos" class="servicos">
+    <h2>Nossos Serviços</h2>
+    <div class="cards">
+        
+      <div class="card">
+        <img src="quadro de distribuição.webp">
+        <h3>⚙️ Instalações Elétricas</h3><p>Projetos residenciais e industriais com total conformidade técnica e segurança.</p></div>
+      <div class="card">
+        <img src="refrig.webp">
+        <h3>❄️ Refrigeração</h3><p>Instalação e manutenção de ar-condicionado split, comercial e industrial.</p></div>
+      
+        <div class="card">
+             <img src="Eletrico.webp">
+        <h3>💡 Automação e Eficiência</h3><p>Soluções inteligentes para controle de energia e iluminação automatizada.</p></div>
+    </div>
+  </section>
+
+  <section id="contato" class="contato">
+    <h2>Fale Conosco</h2>
+    <p>Preencha o formulário abaixo e entraremos em contato com você pelo WhatsApp </p>
+    <form id="formContato">
+      <input type="text" id="nome" placeholder="Seu nome" required>
+      <input type="text" id="telefone" placeholder="Seu telefone" required>
+      <textarea id="mensagem" rows="4" placeholder="Descreva seu serviço ou dúvida" required></textarea>
+      <button type="submit" class="btn-enviar">Enviar via WhatsApp</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Jsousa Eletrotécnica • Todos os direitos reservados
+  </footer>
+
+  <div class="whatsapp-float" id="whatsappBtn" title="Fale conosco pelo WhatsApp">💬</div>
+
+  <script>
+    const whatsapp = "5591983077775";
+
+    function toggleMenu() {
+      document.querySelector("nav").classList.toggle("active");
+    }
+
+    document.getElementById("formContato").addEventListener("submit", e => {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value;
+      const telefone = document.getElementById("telefone").value;
+      const mensagem = document.getElementById("mensagem").value;
+      const texto = `Olá! Meu nome é ${nome}. Telefone: ${telefone}. Mensagem: ${mensagem}`;
+      const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    });
+
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Gostaria de mais informações sobre os serviços da Jsousa Eletrotécnica.")}`;
+      window.open(url, "_blank");
+    });
+
+    const cards = document.querySelectorAll(".card");
+    window.addEventListener("scroll", () => {
+      const gatilho = window.innerHeight * 0.85;
+      cards.forEach(card => {
+        const topo = card.getBoundingClientRect().top;
+        if (topo < gatilho) card.classList.add("visible");
+      });
+    });
+  </script>
+
+</body>
+</html>
+
